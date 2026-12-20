@@ -60,6 +60,7 @@ public class SecurityConfig {
             HttpSecurity http) throws Exception {
 
         http
+        	.cors(org.springframework.security.config.Customizer.withDefaults())
             .csrf(csrf -> csrf.disable())
 
             .sessionManagement(session ->
