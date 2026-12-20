@@ -1,0 +1,195 @@
+
+/* Main page */
+.container-fluid {
+  background: #f4f7fb;
+  min-height: 100%;
+  padding: 25px !important;
+}
+
+/* Header */
+h2 {
+  color: #1e293b;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.text-muted {
+  color: #64748b !important;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 7px;
+  font-weight: 500;
+  padding: 8px 15px;
+}
+
+.btn-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.btn-secondary {
+  background: #64748b;
+  border-color: #64748b;
+}
+
+.btn-outline-danger {
+  border-radius: 7px;
+}
+
+/* Cards */
+.card {
+  border-radius: 12px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.card.shadow-sm {
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+.card h4 {
+  color: #1e293b;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* Form */
+.form-label {
+  color: #334155;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-control,
+.form-select {
+  min-height: 42px;
+  border: 1px solid #dbe2ea;
+  border-radius: 7px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Alerts */
+.alert {
+  border: none;
+  border-radius: 8px;
+  padding: 14px 18px;
+  font-size: 14px;
+}
+
+/* Table */
+.table {
+  background: #ffffff;
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 16px 14px;
+  white-space: nowrap;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.table tbody td {
+  color: #334155;
+  font-size: 14px;
+  padding: 15px 14px;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.table tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* Status badges */
+.badge {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.bg-success {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+}
+
+.bg-warning {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+}
+
+.bg-danger {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+}
+
+/* Status dropdown */
+.form-select-sm {
+  min-width: 115px;
+  min-height: 34px;
+  font-size: 12px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* Loading spinner */
+.spinner-border {
+  width: 35px;
+  height: 35px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: 15px !important;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  .table {
+    min-width: 850px;
+  }
+
+  .card.p-4 {
+    padding: 18px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .container-fluid > .d-flex:first-child {
+    align-items: flex-start !important;
+    gap: 12px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  .container-fluid > .d-flex:first-child button {
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+}

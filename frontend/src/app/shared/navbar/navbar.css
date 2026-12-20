@@ -1,0 +1,58 @@
+.navbar {
+  height: 65px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 700;
+  color: #164e8a;
+}
+
+.brand i {
+  margin-right: 8px;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #64748b;
+}
+
+.profile-icon {
+  font-size: 27px;
+  color: #164e8a;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.logout-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.logout-btn:hover {
+  background: #fecaca;
+}
+
+@media (max-width: 600px) {
+  .welcome {
+    display: none;
+  }
+}

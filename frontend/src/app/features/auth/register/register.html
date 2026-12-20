@@ -1,0 +1,129 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <div class="logo">
+      <i class="bi bi-shield-check"></i>
+      <h2>InsureCare</h2>
+    </div>
+
+    <h3>Create Account</h3>
+    <p class="subtitle">Register to get started with InsureCare.</p>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger">
+        {{ errorMessage }}
+      </div>
+    }
+
+    @if (successMessage) {
+      <div class="alert alert-success">
+        {{ successMessage }}
+      </div>
+    }
+
+    <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input
+          class="form-control"
+          name="name"
+          [(ngModel)]="name"
+          required
+          placeholder="Your full name">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input
+          type="email"
+          class="form-control"
+          name="email"
+          [(ngModel)]="email"
+          required
+          email
+          placeholder="Your email">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Phone Number</label>
+        <input
+          type="tel"
+          class="form-control"
+          name="phone"
+          [(ngModel)]="phone"
+          required
+          pattern="[0-9]{10}"
+          placeholder="10-digit phone number">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Address</label>
+        <textarea
+          class="form-control"
+          name="address"
+          [(ngModel)]="address"
+          required
+          placeholder="Enter your address"
+          rows="2">
+        </textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Date of Birth</label>
+        <input
+          type="date"
+          class="form-control"
+          name="dateOfBirth"
+          [(ngModel)]="dateOfBirth"
+          [max]="today"
+          required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input
+          type="password"
+          class="form-control"
+          name="password"
+          [(ngModel)]="password"
+          required
+          minlength="6"
+          placeholder="Create password">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        <input
+          type="password"
+          class="form-control"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          required
+          placeholder="Confirm password">
+      </div>
+
+      <button
+        type="submit"
+        class="btn login-btn w-100"
+        [disabled]="registerForm.invalid || loading">
+
+        @if (loading) {
+          Creating Account...
+        } @else {
+          Create Account
+        }
+
+      </button>
+
+    </form>
+
+    <div class="register-link">
+      Already have an account?
+      <a routerLink="/login">Sign In</a>
+    </div>
+
+  </div>
+
+</div>

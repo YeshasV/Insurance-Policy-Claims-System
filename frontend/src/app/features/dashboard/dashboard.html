@@ -1,0 +1,158 @@
+
+<div class="container-fluid dashboard-container">
+
+  <!-- Page Header -->
+  <div class="dashboard-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>Dashboard</h2>
+      <p class="text-muted mb-0">Welcome to your Insurance Dashboard</p>
+    </div>
+
+    <button class="btn btn-primary">
+      <i class="bi bi-arrow-clockwise"></i> Refresh
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  @if (errorMessage) {
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+  }
+
+  <!-- Loading -->
+  @if (loading) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="mt-2">Loading dashboard...</p>
+    </div>
+  }
+
+  @if (!loading) {
+
+    <!-- Statistics Cards -->
+    <div class="statistics-row">
+
+      <div>
+        <div class="card stat-card">
+          <div class="card-body">
+            <div class="stat-icon blue">
+              <i class="bi bi-shield-check"></i>
+            </div>
+            <h6>Total Policies</h6>
+            <h3>{{ totalPolicies }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card stat-card">
+          <div class="card-body">
+            <div class="stat-icon green">
+              <i class="bi bi-check-circle"></i>
+            </div>
+            <h6>Active Policies</h6>
+            <h3>{{ activePolicies }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card stat-card">
+          <div class="card-body">
+            <div class="stat-icon orange">
+              <i class="bi bi-clock-history"></i>
+            </div>
+            <h6>Pending Claims</h6>
+            <h3>{{ pendingClaims }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card stat-card">
+          <div class="card-body">
+            <div class="stat-icon purple">
+              <i class="bi bi-currency-rupee"></i>
+            </div>
+            <h6>Total Coverage</h6>
+            <h3>₹{{ totalCoverage | number:'1.0-0' }}</h3>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="section-card mb-4">
+      <h4>Quick Actions</h4>
+
+      <div class="quick-actions">
+        <a routerLink="/products" class="quick-action">
+          <i class="bi bi-box-seam"></i>
+          <span>Browse Products</span>
+        </a>
+
+        <a routerLink="/policies" class="quick-action">
+          <i class="bi bi-file-earmark-text"></i>
+          <span>My Policies</span>
+        </a>
+
+        <a routerLink="/claims" class="quick-action">
+          <i class="bi bi-file-earmark-plus"></i>
+          <span>Submit a Claim</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Recent Claims -->
+    <div class="section-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Recent Claims</h4>
+        <a routerLink="/claims" class="view-all">View All Claims</a>
+      </div>
+
+      @if (recentClaims.length > 0) {
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Claim ID</th>
+                <th>Policy ID</th>
+                <th>Claim Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              @for (claim of recentClaims; track claim.claimId) {
+                <tr>
+                  <td>#{{ claim.claimId }}</td>
+                  <td>#{{ claim.policy?.policyId ?? 'N/A' }}</td>
+                  <td>{{ claim.claimDate | date:'mediumDate' }}</td>
+                  <td>₹{{ claim.claimAmount | number:'1.0-0' }}</td>
+                  <td>
+                    <span class="status-badge"
+                      [class.pending]="claim.status === 'PENDING'"
+                      [class.approved]="claim.status === 'APPROVED'"
+                      [class.rejected]="claim.status === 'REJECTED'">
+                      {{ claim.status }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="empty-state">
+          <i class="bi bi-inbox"></i>
+          <p>No recent claims found.</p>
+        </div>
+      }
+    </div>
+
+  }
+
+</div>
