@@ -1,0 +1,245 @@
+
+<div class="container-fluid p-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>Customer Management</h2>
+      <p class="text-muted">Manage registered insurance customers</p>
+    </div>
+
+    @if (isAdmin) {
+      <button class="btn btn-primary" (click)="openAddForm()">
+        <i class="bi bi-plus-lg"></i> Add Customer
+      </button>
+    }
+  </div>
+
+  <!-- Messages -->
+  @if (successMessage) {
+    <div class="alert alert-success">
+      {{ successMessage }}
+      <button class="btn-close float-end"
+        (click)="successMessage = ''"></button>
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+      <button class="btn-close float-end"
+        (click)="errorMessage = ''"></button>
+    </div>
+  }
+
+  <!-- Add/Edit Form -->
+  @if (showForm && isAdmin) {
+    <div class="card border-0 shadow-sm p-4 mb-4">
+
+      <h4 class="mb-3">
+        {{ isEditing ? 'Edit Customer' : 'Add New Customer' }}
+      </h4>
+
+      <form (ngSubmit)="saveCustomer()" #customerFormRef="ngForm">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Full Name</label>
+            <input
+              type="text"
+              class="form-control"
+              name="name"
+              [(ngModel)]="customerForm.name"
+              required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              name="email"
+              [(ngModel)]="customerForm.email"
+              required
+              email>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Phone</label>
+            <input
+              type="tel"
+              class="form-control"
+              name="phone"
+              [(ngModel)]="customerForm.phone"
+              required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Date of Birth</label>
+            <input
+              type="date"
+              class="form-control"
+              name="dateOfBirth"
+              [(ngModel)]="customerForm.dateOfBirth"
+              [max]="today"
+              required>
+          </div>
+
+          <div class="col-12 mb-3">
+            <label class="form-label">Address</label>
+            <textarea
+              class="form-control"
+              name="address"
+              rows="3"
+              [(ngModel)]="customerForm.address"
+              required></textarea>
+          </div>
+
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary me-2"
+          [disabled]="saving || customerFormRef.invalid">
+
+          @if (saving) {
+            Saving...
+          } @else {
+            {{ isEditing ? 'Update Customer' : 'Save Customer' }}
+          }
+
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="closeForm()">
+          Cancel
+        </button>
+
+      </form>
+    </div>
+  }
+
+  <!-- Search and Count -->
+  <div class="card border-0 shadow-sm p-3 mb-4">
+
+    <div class="row align-items-center">
+
+      <div class="col-md-6">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search by name, email or phone..."
+          [(ngModel)]="searchTerm">
+      </div>
+
+      <div class="col-md-6 text-md-end mt-3 mt-md-0">
+        <strong>Total Customers: {{ customers.length }}</strong>
+
+        <button
+          class="btn btn-outline-primary btn-sm ms-3"
+          (click)="loadCustomers()">
+          <i class="bi bi-arrow-clockwise"></i> Refresh
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Loading -->
+  @if (loading) {
+    <div class="text-center p-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="mt-2">Loading customers...</p>
+    </div>
+  }
+
+  <!-- Customer Table -->
+  @if (!loading && !errorMessage) {
+    <div class="card border-0 shadow-sm">
+
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+          <thead class="table-light">
+            <tr>
+              <th>Customer ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>Date of Birth</th>
+
+              @if (isAdmin) {
+                <th>Actions</th>
+              }
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (customer of filteredCustomers; track customer.customerId ?? customer.id ?? customer.email) {
+              <tr>
+
+                <td>
+                  #{{ customer.customerId ?? customer.id ?? '-' }}
+                </td>
+
+                <td>{{ customer.name }}</td>
+
+                <td>{{ customer.email }}</td>
+
+                <td>{{ customer.phone }}</td>
+
+                <td>{{ customer.address }}</td>
+
+                <td>
+                  {{ customer.dateOfBirth | date:'mediumDate' }}
+                </td>
+
+                @if (isAdmin) {
+                  <td>
+                    <div class="d-flex gap-2">
+
+                      <button
+                        class="btn btn-outline-primary btn-sm"
+                        (click)="openEditForm(customer)">
+                        <i class="bi bi-pencil"></i>
+                      </button>
+
+                      <button
+                        class="btn btn-outline-danger btn-sm"
+                        (click)="deleteCustomer(customer)">
+                        <i class="bi bi-trash"></i>
+                      </button>
+
+                    </div>
+                  </td>
+                }
+
+              </tr>
+            } @empty {
+              <tr>
+                <td
+                  [attr.colspan]="isAdmin ? 7 : 6"
+                  class="text-center p-5 text-muted">
+
+                  <i class="bi bi-people fs-1"></i>
+                  <p class="mt-2 mb-0">No customers found.</p>
+
+                </td>
+              </tr>
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+    </div>
+  }
+
+</div>

@@ -1,0 +1,265 @@
+
+<div class="container-fluid p-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2>Policies</h2>
+      <p class="text-muted">View and manage insurance policies</p>
+    </div>
+
+    @if (isAdmin) {
+      <button class="btn btn-primary" (click)="openAddForm()">
+        <i class="bi bi-plus-lg"></i> Create Policy
+      </button>
+    }
+  </div>
+
+  <!-- Messages -->
+  @if (successMessage) {
+    <div class="alert alert-success">
+      {{ successMessage }}
+      <button class="btn-close float-end"
+        (click)="successMessage = ''"></button>
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+      <button class="btn-close float-end"
+        (click)="errorMessage = ''"></button>
+    </div>
+  }
+
+  <!-- Create Policy Form -->
+  @if (showForm && isAdmin) {
+    <div class="card border-0 shadow-sm p-4 mb-4">
+
+      <h4 class="mb-3">Create New Policy</h4>
+
+      <form (ngSubmit)="savePolicy()" #policyFormRef="ngForm">
+
+        <div class="mb-3">
+          <label class="form-label">Select Customer</label>
+
+          <select
+            class="form-select"
+            name="customerId"
+            [(ngModel)]="policyForm.customerId"
+            required>
+
+            <option [ngValue]="0" disabled>Select customer</option>
+
+            @for (customer of customers; track customer.customerId ?? customer.id) {
+              <option [ngValue]="customer.customerId ?? customer.id">
+                {{ customer.name }} - {{ customer.email }}
+              </option>
+            }
+
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Select Insurance Product</label>
+
+          <select
+            class="form-select"
+            name="productId"
+            [(ngModel)]="policyForm.productId"
+            required>
+
+            <option [ngValue]="0" disabled>Select product</option>
+
+            @for (product of products; track product.productId ?? product.id) {
+              <option [ngValue]="product.productId ?? product.id">
+                {{ product.productName }}
+              </option>
+            }
+
+          </select>
+        </div>
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Start Date</label>
+            <input
+              type="date"
+              class="form-control"
+              name="startDate"
+              [(ngModel)]="policyForm.startDate"
+              required>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">End Date</label>
+            <input
+              type="date"
+              class="form-control"
+              name="endDate"
+              [(ngModel)]="policyForm.endDate"
+              required>
+          </div>
+
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary me-2"
+          [disabled]="saving || policyFormRef.invalid">
+
+          @if (saving) {
+            Creating...
+          } @else {
+            Create Policy
+          }
+
+        </button>
+
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="closeForm()">
+          Cancel
+        </button>
+
+      </form>
+    </div>
+  }
+
+  <!-- Filters -->
+  <div class="card border-0 shadow-sm p-3 mb-4">
+    <div class="row g-3 align-items-center">
+
+      <div class="col-md-6">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search by customer, product or policy ID..."
+          [(ngModel)]="searchTerm">
+      </div>
+
+      <div class="col-md-3">
+        <select
+          class="form-select"
+          [(ngModel)]="statusFilter">
+
+          <option value="ALL">All Statuses</option>
+          <option value="ACTIVE">Active</option>
+          <option value="EXPIRED">Expired</option>
+          <option value="CANCELLED">Cancelled</option>
+
+        </select>
+      </div>
+
+      <div class="col-md-3 text-md-end">
+        <strong>Total Policies: {{ policies.length }}</strong>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Loading -->
+  @if (loading) {
+    <div class="text-center p-5">
+      <div class="spinner-border text-primary"></div>
+      <p class="mt-2">Loading policies...</p>
+    </div>
+  }
+
+  <!-- Policy Table -->
+  @if (!loading) {
+    <div class="card border-0 shadow-sm">
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+          <thead class="table-light">
+            <tr>
+              <th>Policy ID</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Status</th>
+              @if (isAdmin) {
+                <th>Actions</th>
+              }
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (policy of filteredPolicies; track policy.policyId) {
+              <tr>
+
+                <td>#{{ policy.policyId }}</td>
+
+                <td>{{ policy.customer?.name || 'N/A' }}</td>
+
+                <td>
+                  {{ policy.insuranceProduct?.productName || 'N/A' }}
+                </td>
+
+                <td>{{ policy.startDate | date:'mediumDate' }}</td>
+
+                <td>{{ policy.endDate | date:'mediumDate' }}</td>
+
+                <td>
+                  <span
+                    class="badge"
+                    [ngClass]="{
+                      'bg-success': policy.status === 'ACTIVE',
+                      'bg-warning text-dark': policy.status === 'EXPIRED',
+                      'bg-danger': policy.status === 'CANCELLED'
+                    }">
+                    {{ policy.status }}
+                  </span>
+                </td>
+
+                @if (isAdmin) {
+                  <td>
+                    <div class="d-flex gap-2">
+
+                      <select
+                        class="form-select form-select-sm"
+                        #statusSelect
+                        [value]="policy.status"
+                        (change)="changeStatus(policy, statusSelect.value)">
+
+                        <option value="ACTIVE">Active</option>
+                        <option value="EXPIRED">Expired</option>
+                        <option value="CANCELLED">Cancelled</option>
+
+                      </select>
+
+                      <button
+                        class="btn btn-outline-danger btn-sm"
+                        (click)="deletePolicy(policy)">
+                        <i class="bi bi-trash"></i>
+                      </button>
+
+                    </div>
+                  </td>
+                }
+
+              </tr>
+            } @empty {
+              <tr>
+                <td [attr.colspan]="isAdmin ? 7 : 6"
+                  class="text-center p-5 text-muted">
+                  No policies found.
+                </td>
+              </tr>
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+    </div>
+  }
+
+</div>

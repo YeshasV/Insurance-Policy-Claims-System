@@ -1,0 +1,265 @@
+
+/* ================================
+   PRODUCTS PAGE
+================================ */
+
+.container-fluid {
+  max-width: 1600px;
+  padding: 30px !important;
+  color: #1e293b;
+}
+
+/* Page heading */
+h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #172554;
+  margin-bottom: 6px;
+}
+
+h4 {
+  font-weight: 650;
+  color: #1e293b;
+}
+
+h5 {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.text-muted {
+  color: #64748b !important;
+}
+
+/* ================================
+   CARDS
+================================ */
+
+.card {
+  background: #ffffff;
+  border: none !important;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.card.shadow-sm {
+  box-shadow: 0 3px 15px rgba(15, 23, 42, 0.06) !important;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+/* Product cards */
+.row.g-4 > div > .card {
+  height: 100%;
+  transition: all 0.25s ease;
+}
+
+.row.g-4 > div > .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Product icon */
+.card-body > .mb-3 i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background: #eff6ff;
+  color: #2563eb !important;
+  font-size: 30px !important;
+}
+
+/* Product description */
+.card-body p {
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 48px;
+  margin-top: 8px;
+}
+
+.card-body hr {
+  border-color: #e2e8f0;
+  margin: 20px 0;
+}
+
+/* Coverage and premium */
+.card-body .justify-content-between {
+  font-size: 14px;
+}
+
+.card-body .justify-content-between span {
+  color: #64748b;
+}
+
+.card-body .justify-content-between strong {
+  color: #1e293b;
+  font-size: 15px;
+}
+
+.card-body .text-success {
+  color: #059669 !important;
+}
+
+/* ================================
+   SEARCH AND FORMS
+================================ */
+
+.form-control {
+  min-height: 43px;
+  padding: 10px 14px;
+  border: 1px solid #dbe3ef;
+  border-radius: 9px;
+  font-size: 14px;
+  color: #1e293b;
+  background: #ffffff;
+}
+
+.form-control:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+textarea.form-control {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+
+.btn {
+  border-radius: 8px;
+  padding: 9px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: #64748b;
+  border-color: #64748b;
+}
+
+.btn-outline-primary {
+  color: #2563eb;
+  border-color: #bfdbfe;
+}
+
+.btn-outline-primary:hover {
+  color: #ffffff;
+  background: #2563eb;
+}
+
+.btn-outline-danger {
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.btn-outline-danger:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ================================
+   ALERTS
+================================ */
+
+.alert {
+  border: none;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 14px;
+}
+
+.alert-success {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.alert-danger {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+/* ================================
+   LOADING AND EMPTY STATE
+================================ */
+
+.spinner-border {
+  width: 35px;
+  height: 35px;
+}
+
+.text-center.p-5 {
+  color: #64748b;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 768px) {
+  .container-fluid {
+    padding: 18px !important;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  .card-body {
+    padding: 19px;
+  }
+
+  .row.g-4 {
+    --bs-gutter-y: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container-fluid {
+    padding: 13px !important;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  .card-body {
+    padding: 16px;
+  }
+
+  .d-flex.justify-content-between.align-items-center {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}

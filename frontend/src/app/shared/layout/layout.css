@@ -1,0 +1,26 @@
+.app-container {
+  display: flex;
+  min-height: calc(100vh - 65px);
+  background: #f4f7fb;
+}
+
+.main-content {
+  flex: 1;
+  padding: 30px;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .main-content {
+    padding: 15px;
+  }
+}
